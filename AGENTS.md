@@ -8,6 +8,18 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Commits
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages:
+
+```
+type(scope): message
+```
+
+- `type` is one of `feat`, `fix`, `refactor`, `style`, `docs`, `chore`, `perf`, `test`, `build`, or `ci`.
+- `scope` is optional. This site is small, so omit it when the message already makes the affected area clear (e.g. `fix: sort posts newest first`). Add it only when it disambiguates (e.g. `feat(blog): add tag pages`).
+- Write the message in lowercase imperative mood, without a trailing period.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
