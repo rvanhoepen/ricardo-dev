@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+
 import { getPublishedPosts } from '@/lib/posts';
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
 
-  return posts.map(post => ({
+  return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
   }));

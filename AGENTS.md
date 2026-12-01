@@ -8,6 +8,17 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Linting and formatting
+
+Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) (`.oxlintrc.json`) and formatting uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) (`.oxfmtrc.json`). Before committing, run:
+
+```
+npm run fmt
+npm run lint
+```
+
+Fix any lint errors rather than disabling rules. `npm run lint:fix` applies safe automatic fixes.
+
 ## Commits
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages:

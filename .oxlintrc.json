@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "rules": {
+    "eslint/no-unused-vars": "error",
+    "typescript/consistent-type-imports": "error",
+    "eslint/prefer-const": "error",
+    "eslint/eqeqeq": "error"
+  },
+  "ignorePatterns": ["dist", ".astro"]
+}
