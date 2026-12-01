@@ -1,10 +1,10 @@
 import { getCollection } from "astro:content";
 
-export function getPublishedPosts() {
-  return getCollection('blog', ({ data }) => {
-    if (import.meta.env.PROD) {
-      return data.draft !== true;
-    }
-    return true;
+/** Blog posts sorted newest first. Drafts are hidden in production builds. */
+export async function getPublishedPosts() {
+  const posts = await getCollection('blog', ({ data }) => {
+    return import.meta.env.PROD ? !data.draft : true;
   });
+
+  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
