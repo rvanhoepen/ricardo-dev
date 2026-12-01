@@ -10,14 +10,15 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 ## Linting and formatting
 
-Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) (`.oxlintrc.json`) and formatting uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) (`.oxfmtrc.json`). Before committing, run:
+Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) (`.oxlintrc.json`, type-aware via `tsrs`) and formatting uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) (`.oxfmtrc.json`). Type checking uses `astro check`. Before committing, run:
 
 ```
 npm run fmt
 npm run lint
+npm run check
 ```
 
-Fix any lint errors rather than disabling rules. `npm run lint:fix` applies safe automatic fixes.
+A pre-commit hook (`simple-git-hooks`, configured in `package.json`) runs `fmt:check`, `lint`, and `check`, and blocks the commit if any fail. Fix the problems rather than disabling rules or bypassing the hook. `npm run lint:fix` applies safe automatic fixes.
 
 ## Commits
 
