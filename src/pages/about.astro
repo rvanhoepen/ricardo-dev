@@ -1,13 +1,16 @@
 ---
+import StructuredData from '@/components/StructuredData.astro';
 import { Content } from '@/content/about.md';
 import { site } from '@/data/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { person } from '@/lib/structured-data';
 ---
 
 <BaseLayout
   title="About"
-  description="Ricardo van Hoepen is a South African software engineer who has been building for the web for over a decade."
+  description="About Ricardo van Hoepen, a senior full-stack engineer at Crazy Egg with over a decade of experience building for the web."
 >
+  <StructuredData slot="head" data={person(Astro.site!)} />
   <header class="page-intro">
     <p class="eyebrow">About</p>
     <h1>A bit about me</h1>

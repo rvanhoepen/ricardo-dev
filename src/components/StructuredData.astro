@@ -1,0 +1,17 @@
+---
+/** Renders schema.org structured data as JSON-LD for search engines. */
+interface Props {
+  /** One or more schema.org objects, without `@context`. */
+  data: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { data } = Astro.props;
+const graph = Array.isArray(data) ? data : [data];
+// Escape "<" so content can never close the script element early.
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll(
+  '<',
+  '\\u003c',
+);
+---
+
+<script type="application/ld+json" set:html={json} />
