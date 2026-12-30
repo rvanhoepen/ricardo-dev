@@ -2,6 +2,7 @@
 # Copy this file to start a new project. Files starting with "_" are ignored.
 name: Project name
 summary: One sentence about what it is and why it exists.
+# logo: ../../assets/projects/project.svg # square; without one, the initial is shown
 stack: [Tool, Language, Framework]
 links:
   live: https://example.com

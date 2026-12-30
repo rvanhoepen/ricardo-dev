@@ -1,6 +1,7 @@
 ---
 name: ricardo.dev
 summary: My personal website and blog. Built with Astro, written in Markdown, and open source.
+logo: site # the header logo, in the current theme's colours
 stack: [Astro, TypeScript, MDX, CSS, Oxc]
 links:
   live: https://ricardo.dev

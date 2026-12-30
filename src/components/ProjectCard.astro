@@ -1,25 +1,49 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
+import ProjectLogo from '@/components/ProjectLogo.astro';
+
 interface Props {
   project: CollectionEntry<'projects'>;
 }
 
 const { project } = Astro.props;
-const { name, summary, stack, draft } = project.data;
+const { name, summary, stack, links, draft } = project.data;
+const repoLabel = links.repo?.includes('github.com') ? 'GitHub' : 'Source';
 ---
 
 <article class="project">
-  <h3>
-    <a href={`/projects/${project.id}/`}>{name}</a>
-    {draft && <span class="draft-badge">Draft</span>}
-  </h3>
+  <div class="project__head">
+    <ProjectLogo project={project} />
+    <h3>
+      <a href={`/projects/${project.id}/`}>{name}</a>
+      {draft && <span class="draft-badge">Draft</span>}
+    </h3>
+  </div>
   <p>{summary}</p>
   {stack.length > 0 && (
     <ul class="project__stack" role="list" aria-label="Stack">
       {stack.map((item) => (
         <li>{item}</li>
       ))}
+    </ul>
+  )}
+  {(links.live || links.repo) && (
+    <ul class="project__links" role="list">
+      {links.live && (
+        <li>
+          <a href={links.live} aria-label={`${name} website`}>
+            Site <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      )}
+      {links.repo && (
+        <li>
+          <a href={links.repo} aria-label={`${name} on ${repoLabel}`}>
+            {repoLabel} <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      )}
     </ul>
   )}
   <span class="project__arrow" aria-hidden="true">
@@ -47,7 +71,7 @@ const { name, summary, stack, draft } = project.data;
     }
 
     & h3 {
-      margin: 0 2rem 0.5rem 0;
+      margin: 0;
       font-size: var(--step-1);
     }
 
@@ -71,6 +95,13 @@ const { name, summary, stack, draft } = project.data;
     }
   }
 
+  .project__head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0 2rem 0.85rem 0;
+  }
+
   .project__stack {
     display: flex;
     flex-wrap: wrap;
@@ -86,6 +117,32 @@ const { name, summary, stack, draft } = project.data;
       color: var(--color-muted);
       font-size: var(--step--2);
       font-weight: 500;
+    }
+  }
+
+  /* Sits above the card-wide link, so these open directly. */
+  .project__links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 1rem 0 0;
+    padding: 0.85rem 0 0;
+    border-block-start: 1px solid var(--color-border);
+    list-style: none;
+    font-size: var(--step--1);
+    font-weight: 500;
+
+    & a {
+      color: var(--color-muted);
+      text-decoration: none;
+    }
+
+    & a:hover,
+    & a:focus-visible {
+      color: var(--color-accent);
+      text-decoration: underline;
     }
   }
 

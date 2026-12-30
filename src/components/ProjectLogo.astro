@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Rendered size in pixels. */
+  size?: number;
+  class?: string;
+}
+
+const { project, size = 44, class: className } = Astro.props;
+const { name, logo } = project.data;
+---
+
+{/* Decorative: the project name is always right next to it. */}
+{logo === 'site' ? (
+  <span
+    class:list={['project-logo project-logo--tile', className]}
+    style={`--size: ${size}px`}
+    aria-hidden="true"
+  >
+    <span class="project-logo__site">r</span>
+  </span>
+) : logo ? (
+  <Image
+    class:list={['project-logo', className]}
+    src={logo}
+    alt=""
+    width={size}
+    height={size}
+    loading="lazy"
+  />
+) : (
+  <span
+    class:list={['project-logo project-logo--initial', className]}
+    style={`--size: ${size}px`}
+    aria-hidden="true"
+  >
+    {name.charAt(0)}
+  </span>
+)}
+
+<style>
+  .project-logo {
+    flex: none;
+    display: block;
+  }
+
+  /* A faint edge, so a logo tile close to the background colour (Harpeek's
+     dark tile on the dark themes) still reads at its full size. */
+  img.project-logo {
+    border-radius: 22.5%;
+    outline: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    outline-offset: -1px;
+  }
+
+  /* A tile like the other projects' logos, with the header logo inside, so it
+     follows the theme. */
+  .project-logo--tile {
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border: 1px solid var(--color-border);
+    border-radius: 22.5%;
+    background: var(--color-bg);
+  }
+
+  .project-logo__site {
+    display: grid;
+    place-items: center;
+    width: 58%;
+    height: 58%;
+    border-radius: 28% 28% 28% 7%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-display);
+    font-size: calc(var(--size) * 0.38);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .project-logo--initial {
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border: 1px solid var(--color-border);
+    border-radius: 22.5%;
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: calc(var(--size) * 0.5);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 name: Harpeek
 summary: A fast, local CLI for HAR files. Analyse a capture, compare two fairly, and scan for leaked secrets before you share one. Written in Blood.
+logo: ../../assets/projects/harpeek.svg
 stack: [Blood, CLI, TUI]
 links:
   live: https://harpeek.dev
