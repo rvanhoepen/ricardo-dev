@@ -5,15 +5,17 @@ import ProjectCard from '@/components/ProjectCard.astro';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
+  /** Passed to each card; see ProjectCard. */
+  headingLevel?: 2 | 3;
 }
 
-const { projects } = Astro.props;
+const { projects, headingLevel } = Astro.props;
 ---
 
 <ul class="projects" role="list">
   {projects.map((project) => (
     <li>
-      <ProjectCard project={project} />
+      <ProjectCard project={project} headingLevel={headingLevel} />
     </li>
   ))}
 </ul>

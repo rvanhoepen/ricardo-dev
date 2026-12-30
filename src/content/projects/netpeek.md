@@ -1,6 +1,7 @@
 ---
 name: Netpeek
 summary: A network explorer for Linux that shows what's listening, what's connecting, and which process is behind it.
+logo: ../../assets/projects/netpeek.svg
 stack: [Go, Linux, CLI]
 links:
   repo: https://github.com/rvanhoepen/netpeek

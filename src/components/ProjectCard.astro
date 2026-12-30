@@ -5,9 +5,12 @@ import ProjectLogo from '@/components/ProjectLogo.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  /** Heading level for the project name: 2 when the cards sit directly under the page's h1. */
+  headingLevel?: 2 | 3;
 }
 
-const { project } = Astro.props;
+const { project, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
 const { name, summary, stack, links, draft } = project.data;
 const repoLabel = links.repo?.includes('github.com') ? 'GitHub' : 'Source';
 ---
@@ -15,10 +18,10 @@ const repoLabel = links.repo?.includes('github.com') ? 'GitHub' : 'Source';
 <article class="project">
   <div class="project__head">
     <ProjectLogo project={project} />
-    <h3>
+    <Heading class="project__name">
       <a href={`/projects/${project.id}/`}>{name}</a>
       {draft && <span class="draft-badge">Draft</span>}
-    </h3>
+    </Heading>
   </div>
   <p>{summary}</p>
   {stack.length > 0 && (
@@ -32,15 +35,17 @@ const repoLabel = links.repo?.includes('github.com') ? 'GitHub' : 'Source';
     <ul class="project__links" role="list">
       {links.live && (
         <li>
-          <a href={links.live} aria-label={`${name} website`}>
-            Site <span aria-hidden="true">↗</span>
+          <a href={links.live}>
+            Site<span class="visually-hidden"> for {name}</span> <span aria-hidden="true">↗</span>
           </a>
         </li>
       )}
       {links.repo && (
         <li>
-          <a href={links.repo} aria-label={`${name} on ${repoLabel}`}>
-            {repoLabel} <span aria-hidden="true">↗</span>
+          <a href={links.repo}>
+            {repoLabel}
+            <span class="visually-hidden"> repository for {name}</span>{' '}
+            <span aria-hidden="true">↗</span>
           </a>
         </li>
       )}
@@ -70,13 +75,13 @@ const repoLabel = links.repo?.includes('github.com') ? 'GitHub' : 'Source';
       translate: 0 -2px;
     }
 
-    & h3 {
+    & .project__name {
       margin: 0;
       font-size: var(--step-1);
     }
 
     /* Make the whole card clickable. */
-    & h3 a {
+    & .project__name a {
       color: var(--color-text);
       text-decoration: none;
 

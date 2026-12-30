@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 636" width="1032" height="636" role="img" aria-label="harpeek inspect leaky.har (keys: 5)">
+<title>harpeek inspect leaky.har (keys: 5)</title>
+<rect width="100%" height="100%" rx="8" fill="#080b0f"/>
+<rect x="12.0" y="12" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="314.4" y="30" width="84.0" height="18" fill="#232930"/>
+<rect x="12.0" y="48" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="66" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="84" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="102" width="8.4" height="18" fill="#0f1216"/>
+<rect x="20.4" y="102" width="991.2" height="18" fill="#232930"/>
+<rect x="1011.6" y="102" width="8.4" height="18" fill="#0f1216"/>
+<rect x="12.0" y="120" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="138" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="156" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="174" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="192" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="210" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="228" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="246" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="264" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="282" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="300" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="318" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="336" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="354" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="372" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="390" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="408" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="426" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="444" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="462" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="480" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="498" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="516" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="534" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="552" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="570" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="588" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="12.0" y="606" width="1008.0" height="18" fill="#0f1216"/>
+<rect x="28.8" y="506.5" width="974.4" height="1" fill="#73787f"/>
+<g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" xml:space="preserve" style="white-space: pre">
+<text x="20.4" y="25.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#2dd4bf" font-weight="bold">⠻⠟⠯⠓⠉</text>
+<text x="70.8" y="25.5" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#dee2e7" font-weight="bold">harpeek</text>
+<text x="936.0" y="25.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">leaky.har</text>
+<text x="20.4" y="43.5" textLength="285.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">Overview Requests Waterfall Issues</text>
+<text x="322.8" y="43.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold" text-decoration="underline">Exposure</text>
+<text x="20.4" y="79.5" textLength="722.4" lengthAdjust="spacingAndGlyphs" fill="#fb9890">Not safe to share as it is: 3 credentials, 2 session values and 2 personal data items.</text>
+<text x="20.4" y="97.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">Severity</text>
+<text x="112.8" y="97.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">Found</text>
+<text x="289.2" y="97.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">Where</text>
+<text x="440.4" y="97.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">Name</text>
+<text x="868.8" y="97.5" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">Values</text>
+<text x="944.4" y="97.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">Requests</text>
+<text x="20.4" y="115.5" textLength="84.0" lengthAdjust="spacingAndGlyphs" fill="#fb9890">Credential</text>
+<text x="112.8" y="115.5" textLength="168.0" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Authorization header</text>
+<text x="289.2" y="115.5" textLength="117.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">request header</text>
+<text x="440.4" y="115.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">authorization</text>
+<text x="910.8" y="115.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1</text>
+<text x="936.0" y="115.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">1 request</text>
+<text x="20.4" y="133.5" textLength="84.0" lengthAdjust="spacingAndGlyphs" fill="#fb9890">Credential</text>
+<text x="112.8" y="133.5" textLength="100.8" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Secret field</text>
+<text x="289.2" y="133.5" textLength="100.8" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">request body</text>
+<text x="440.4" y="133.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">password</text>
+<text x="910.8" y="133.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1</text>
+<text x="936.0" y="133.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">1 request</text>
+<text x="20.4" y="151.5" textLength="84.0" lengthAdjust="spacingAndGlyphs" fill="#fb9890">Credential</text>
+<text x="112.8" y="151.5" textLength="100.8" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Secret field</text>
+<text x="289.2" y="151.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">response body</text>
+<text x="440.4" y="151.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">token</text>
+<text x="910.8" y="151.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1</text>
+<text x="936.0" y="151.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">1 request</text>
+<text x="20.4" y="169.5" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#e0ae57">Session</text>
+<text x="112.8" y="169.5" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Cookie</text>
+<text x="289.2" y="169.5" textLength="117.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">request header</text>
+<text x="440.4" y="169.5" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">sid</text>
+<text x="910.8" y="169.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1</text>
+<text x="936.0" y="169.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">1 request</text>
+<text x="20.4" y="187.5" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#e0ae57">Session</text>
+<text x="112.8" y="187.5" textLength="84.0" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Set-Cookie</text>
+<text x="289.2" y="187.5" textLength="126.0" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">response header</text>
+<text x="440.4" y="187.5" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">sid</text>
+<text x="910.8" y="187.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1</text>
+<text x="936.0" y="187.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">1 request</text>
+<text x="20.4" y="205.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#e0ae57">Personal</text>
+<text x="112.8" y="205.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Email address</text>
+<text x="289.2" y="205.5" textLength="100.8" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">request body</text>
+<text x="440.4" y="205.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">email</text>
+<text x="910.8" y="205.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1</text>
+<text x="936.0" y="205.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">1 request</text>
+<text x="20.4" y="223.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#e0ae57">Personal</text>
+<text x="112.8" y="223.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Email address</text>
+<text x="289.2" y="223.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">response body</text>
+<text x="440.4" y="223.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">email</text>
+<text x="910.8" y="223.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1</text>
+<text x="936.0" y="223.5" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">1 request</text>
+<text x="28.8" y="493.5" textLength="277.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7" font-weight="bold">Credential · Authorization header</text>
+<text x="28.8" y="529.5" textLength="924.0" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">Lets someone act as the user or the service until it is revoked. Remove it from the file, or revoke it, before</text>
+<text x="28.8" y="547.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">sharing.</text>
+<text x="28.8" y="565.5" textLength="336.0" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">1 value, seen once · Example: (90 chars)</text>
+<text x="28.8" y="583.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dee2e7" font-weight="bold">›</text>
+<text x="45.6" y="583.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#dee2e7" font-weight="bold">#3</text>
+<text x="96.0" y="583.5" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">GET</text>
+<text x="163.2" y="583.5" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#dee2e7">/api/me</text>
+<text x="936.0" y="583.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">52.20 ms</text>
+<text x="20.4" y="619.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">Tab/Shift+Tab</text>
+<text x="138.0" y="619.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">views</text>
+<text x="196.8" y="619.5" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">1-5</text>
+<text x="230.4" y="619.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">jump</text>
+<text x="280.8" y="619.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">↑↓</text>
+<text x="306.0" y="619.5" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">finding</text>
+<text x="381.6" y="619.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">←→</text>
+<text x="406.8" y="619.5" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">request</text>
+<text x="482.4" y="619.5" textLength="42.0" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">Enter</text>
+<text x="532.8" y="619.5" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">details</text>
+<text x="608.4" y="619.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">H</text>
+<text x="625.2" y="619.5" textLength="84.0" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">show hosts</text>
+<text x="726.0" y="619.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">V</text>
+<text x="742.8" y="619.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">show values</text>
+<text x="852.0" y="619.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">?</text>
+<text x="868.8" y="619.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">help</text>
+<text x="919.2" y="619.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#e8605b" font-weight="bold">q</text>
+<text x="936.0" y="619.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#9a9fa6">quit</text>
+</g>
+</svg>

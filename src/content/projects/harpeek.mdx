@@ -12,6 +12,12 @@ pinned: true
 order: 2
 ---
 
+import Figure from '@/components/Figure.astro';
+import compareOverview from '@/assets/projects/harpeek/compare-overview.svg';
+import inspectExposure from '@/assets/projects/harpeek/inspect-exposure.svg';
+import inspectOverview from '@/assets/projects/harpeek/inspect-overview.svg';
+import inspectWaterfall from '@/assets/projects/harpeek/inspect-waterfall.svg';
+
 ## What it does
 
 HAR files are the network exports from browser DevTools. They're great for debugging performance, and terrible to share: they're full of URLs with tokens, cookies, headers and response bodies. Harpeek works with them locally, from the terminal:
@@ -23,19 +29,43 @@ HAR files are the network exports from browser DevTools. They're great for debug
 
 Reports come as text, Markdown for pull requests, or JSON for scripts. It runs on Linux and macOS, and on Windows through WSL 2.
 
+<Figure
+  src={inspectOverview}
+  alt="Harpeek's terminal inspector showing a capture's overview: 15 requests in 1.93 seconds, a timeline, the slowest requests, sizes by type, latency figures and cache origins."
+  caption="The inspector's overview of a capture, with what needs attention at the top."
+/>
+
 ## Decisions
 
 ### Findings you can act on
 
 Every finding says how much it matters, how sure Harpeek is, what it's based on, what fixing it could save, and which requests to look at. When the evidence is thin, it says so: a chain of API requests that looks sequential might be a coincidence, because a HAR doesn't record why a request waited.
 
+<Figure
+  src={inspectWaterfall}
+  alt="Harpeek's waterfall view: one row per request with timing bars split into blocked, DNS, connect, send, wait and receive, and markers for DOMContentLoaded and load."
+  caption="The waterfall: when each request started, and where its time went."
+/>
+
 ### Private by default
 
 Harpeek runs entirely on your machine and never uploads anything. Reports identify requests by entry number (`#12`) and never include URLs, headers, cookies, page titles or bodies. Hosts only appear when you ask. The inspector shows redacted paths like `/api/users/:id/orders`, and `harpeek scan` masks what it finds to at most the first four and last two characters of a long token.
 
+<Figure
+  src={inspectExposure}
+  alt="Harpeek's exposure view for a file called leaky.har: 3 credentials, 2 session values and 2 personal data items, listed by severity and where they were found, with no values shown."
+  caption="What a capture would leak, by severity, without showing the values themselves."
+/>
+
 ### Honest comparisons
 
 A before-and-after comparison is only meaningful if both captures used the cache the same way. Instead of printing a misleading verdict, Harpeek says when two captures aren't comparable, and explains how to capture ones that are.
+
+<Figure
+  src={compareOverview}
+  alt="Harpeek comparing before.har and after.har: a verdict that the page got faster, and a table of metrics before and after, with cache origins side by side."
+  caption="Comparing two captures: a verdict first, then the numbers behind it."
+/>
 
 ### Built for agents too
 
