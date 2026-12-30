@@ -1,5 +1,6 @@
-// @ts-check
 import cloudflare from '@astrojs/cloudflare';
+// @ts-check
+import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import {
@@ -8,6 +9,8 @@ import {
   transformerNotationHighlight,
 } from '@shikijs/transformers';
 import { defineConfig, envField, fontProviders } from 'astro/config';
+
+import { hastExternalLinks } from './src/markdown/external-links';
 
 if (process.env.NODE_ENV === 'production' && !process.env.PUBLIC_TURNSTILE_SITE_KEY) {
   console.warn(
@@ -50,6 +53,9 @@ export default defineConfig({
     }),
   ],
   markdown: {
+    // Sätteri is Astro's default processor; it's set here to add the plugin that
+    // opens external links in a new tab. MDX uses the same processor.
+    processor: satteri({ hastPlugins: [hastExternalLinks] }),
     shikiConfig: {
       // Both palettes are emitted as CSS variables (--shiki-light / --shiki-dark)
       // and picked with light-dark() in global.css, so code follows the site theme.

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 
 import ProjectLogo from '@/components/ProjectLogo.astro';
+import { linkAttrs } from '@/lib/links';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -35,14 +36,14 @@ const repoLabel = links.repo?.includes('github.com') ? 'GitHub' : 'Source';
     <ul class="project__links" role="list">
       {links.live && (
         <li>
-          <a href={links.live}>
+          <a href={links.live} {...linkAttrs(links.live)}>
             Site<span class="visually-hidden"> for {name}</span> <span aria-hidden="true">↗</span>
           </a>
         </li>
       )}
       {links.repo && (
         <li>
-          <a href={links.repo}>
+          <a href={links.repo} {...linkAttrs(links.repo)}>
             {repoLabel}
             <span class="visually-hidden"> repository for {name}</span>{' '}
             <span aria-hidden="true">↗</span>

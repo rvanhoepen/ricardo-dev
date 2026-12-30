@@ -1,7 +1,9 @@
 ---
 import { site } from '@/data/site';
+import { linkAttrs } from '@/lib/links';
 
 const year = new Date().getFullYear();
+const CC_BY_NC = 'https://creativecommons.org/licenses/by-nc/4.0/';
 ---
 
 <footer class="site-footer">
@@ -10,10 +12,23 @@ const year = new Date().getFullYear();
   </p>
   <div class="site-footer__end">
     <p>
-      Code under <a href={`${site.repo}/blob/main/LICENSE`}>MIT</a>, writing under{' '}
-      <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.
+      Code under{' '}
+      <a href={`${site.repo}/blob/main/LICENSE`} {...linkAttrs(site.repo)}>
+        MIT
+      </a>
+      , writing under{' '}
+      <a href={CC_BY_NC} {...linkAttrs(CC_BY_NC)}>
+        CC BY-NC 4.0
+      </a>
+      .
     </p>
-    <a class="source-link" href={site.repo} aria-label="Source code on GitHub" title="Source code">
+    <a
+      class="source-link"
+      href={site.repo}
+      {...linkAttrs(site.repo)}
+      aria-label="Source code on GitHub"
+      title="Source code"
+    >
       <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
         <path
           fill="currentColor"

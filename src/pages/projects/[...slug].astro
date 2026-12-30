@@ -4,6 +4,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import BackLink from '@/components/BackLink.astro';
 import ProjectLogo from '@/components/ProjectLogo.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { linkAttrs } from '@/lib/links';
 import { getPublishedProjects, statusLabels } from '@/lib/projects';
 
 interface Props {
@@ -61,8 +62,16 @@ const { Content } = await render(project);
           <div>
             <dt>Links</dt>
             <dd class="project-links">
-              {links.live && <a href={links.live}>Visit site ↗</a>}
-              {links.repo && <a href={links.repo}>Source code ↗</a>}
+              {links.live && (
+                <a href={links.live} {...linkAttrs(links.live)}>
+                  Visit site ↗
+                </a>
+              )}
+              {links.repo && (
+                <a href={links.repo} {...linkAttrs(links.repo)}>
+                  Source code ↗
+                </a>
+              )}
             </dd>
           </div>
         )}

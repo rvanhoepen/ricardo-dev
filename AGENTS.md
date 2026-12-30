@@ -20,6 +20,12 @@ npm run check
 
 A pre-commit hook (`simple-git-hooks`, configured in `package.json`) runs `fmt:check`, `lint`, and `check`, and blocks the commit if any fail. Fix the problems rather than disabling rules or bypassing the hook. `npm run lint:fix` applies safe automatic fixes.
 
+## Links
+
+External links (any `http` or `https` URL outside ricardo.dev) must always open in a new tab, with `target="_blank"` and `rel="noopener noreferrer"`. Keep any existing `rel` values, such as `me`. This applies to links in components and pages as well as in Markdown and MDX content.
+
+Internal links and `mailto:` links open normally, in the same tab.
+
 ## Commits
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages:
