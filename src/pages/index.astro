@@ -19,9 +19,9 @@ const pinnedProjects = await getPinnedProjects();
       <span class="hero__dot">.</span>
     </h1>
     <p class="hero__lede">
-      I’m a South African software engineer, and I’ve been building for the web for over a decade.
-      This is where I write about code, developer tools, and whatever I’m figuring out at the
-      moment.
+      I’m a senior full-stack engineer from South Africa, based in Thailand and working at Crazy
+      Egg. I’ve spent over a decade building for the web, with a particular interest in reliable
+      systems, infrastructure and developer tooling.
     </p>
     <p class="hero__links">
       <a href="/about/">More about me</a>
@@ -46,21 +46,25 @@ const pinnedProjects = await getPinnedProjects();
   </section>
 
   <section id="contact" class="home-section contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Say hello</h2>
-    <p>Got a question, an idea, or just want to chat? Send me a message.</p>
-    <ContactForm />
-    <p class="contact__alt">
-      Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.
-    </p>
-    <ul class="contact__socials" role="list">
-      {site.socials.map((social) => (
-        <li>
-          <a href={social.href} rel={social.href.startsWith('http') ? 'me' : undefined}>
-            {social.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="contact__intro">
+      <h2 id="contact-title">Say hello</h2>
+      <p>Got a question, an idea, or just want to chat? Send me a message.</p>
+      <p class="contact__alt">
+        Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <ul class="contact__socials" role="list">
+        {site.socials.map((social) => (
+          <li>
+            <a href={social.href} rel={social.href.startsWith('http') ? 'me' : undefined}>
+              {social.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="contact__form">
+      <ContactForm />
+    </div>
   </section>
 </BaseLayout>
 
@@ -132,38 +136,45 @@ const pinnedProjects = await getPinnedProjects();
   }
 
   .contact {
-    padding: var(--space-l) var(--space-m);
+    display: grid;
+    gap: var(--space-m) var(--space-l);
+    padding: var(--space-m);
     border-radius: 1.5rem;
     background: var(--color-surface);
-    text-align: center;
+
+    @media (width >= 52rem) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      padding: var(--space-l);
+    }
 
     & h2 {
       margin: 0;
-      font-size: var(--step-4);
+      font-size: var(--step-3);
       font-style: italic;
-    }
-
-    /* Direct children only, so the form's own paragraphs keep their styles. */
-    & > p {
-      margin: 0.75rem auto 0;
-      color: var(--color-muted);
     }
   }
 
-  .contact :global(.contact-form) {
-    max-width: 40rem;
-    margin-inline: auto;
+  .contact__intro > p {
+    margin: 0.75rem 0 0;
+    color: var(--color-muted);
   }
 
   .contact__alt {
-    margin-block-start: var(--space-m) !important;
     font-size: var(--step--1);
+  }
+
+  /* The form lays out its fields by its own width, not the viewport's. */
+  .contact__form {
+    container-type: inline-size;
+  }
+
+  .contact :global(.contact-form) {
+    margin-block-start: 0;
   }
 
   .contact__socials {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 1.25rem;
     margin: 1.25rem 0 0;
     padding: 0;
