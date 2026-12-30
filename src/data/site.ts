@@ -2,7 +2,7 @@ export const site = {
   name: 'Ricardo van Hoepen',
   shortName: 'Ricardo',
   /** The homepage's title, in search results and browser tabs. */
-  title: 'Ricardo van Hoepen - Software Engineer',
+  title: 'Ricardo van Hoepen · Software Engineer',
   jobTitle: 'Senior Full-Stack Engineer',
   employer: { name: 'Crazy Egg', url: 'https://www.crazyegg.com' },
   description:
