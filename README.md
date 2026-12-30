@@ -100,30 +100,6 @@ src/
 └── styles/        # Global CSS, themes and prose styles
 ```
 
-## Deploying
-
-Every push to `main` deploys to Cloudflare Workers from [GitHub Actions](.github/workflows/ci.yml), after formatting, lint, type checks and the build pass. Pull requests get the same checks plus a deploy dry run. Configuration lives in [`cloudflare.config.ts`](cloudflare.config.ts).
-
-The workflow needs these repository settings (_Settings → Secrets and variables → Actions_):
-
-| Name                        | Kind               | What it is                                                                                  |
-| :-------------------------- | :----------------- | :------------------------------------------------------------------------------------------ |
-| `CLOUDFLARE_API_TOKEN`      | Secret             | API token with _Workers Scripts: Edit_ and _Workers Routes: Edit_ on the `ricardo.dev` zone |
-| `CLOUDFLARE_ACCOUNT_ID`     | Secret             | Your Cloudflare account ID                                                                  |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Variable or secret | The Turnstile site key (public)                                                             |
-| `TURNSTILE_SECRET_KEY`      | Secret, optional   | The Turnstile secret. Leave it out if it's set on the Worker in Cloudflare instead          |
-
-One-time setup for the contact form:
-
-1. **Email Service:** onboard `ricardo.dev` under _Compute → Email Service → Email Sending_, and verify `hello@ricardo.dev` as a destination address.
-2. **Turnstile:** create a widget for `ricardo.dev` in Managed mode, and store its keys as above.
-
-To deploy by hand instead, log in with `npx cf auth login` and run:
-
-```sh
-PUBLIC_TURNSTILE_SITE_KEY=<site key> npm run deploy
-```
-
 ## License
 
 The **code** is [MIT](LICENSE): borrow whatever you like. The **writing** in `src/content/` is [CC BY-NC 4.0](LICENSE-CONTENT): share it with credit, but not commercially.
