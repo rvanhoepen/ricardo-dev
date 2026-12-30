@@ -1,6 +1,6 @@
 ---
 name: ricardo.dev
-summary: My personal website and blog. Hand-built with Astro, written in Markdown, and open source.
+summary: My personal website and blog. Built with Astro, written in Markdown, and open source.
 stack: [Astro, TypeScript, MDX, CSS, Oxc]
 links:
   live: https://ricardo.dev
@@ -8,7 +8,7 @@ links:
 status: active
 startDate: 2026-12-01
 pinned: true
-order: 1
+order: 3
 ---
 
 ## Why

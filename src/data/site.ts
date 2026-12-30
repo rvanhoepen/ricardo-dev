@@ -1,8 +1,8 @@
 export const site = {
   name: 'Ricardo van Hoepen',
   shortName: 'Ricardo',
-  // TODO: replace with a real description.
-  description: 'Personal website and blog of Ricardo van Hoepen.',
+  description:
+    'Ricardo van Hoepen is a South African software engineer writing about code, the web and developer tools.',
   email: 'hello@ricardo.dev',
   repo: 'https://github.com/rvanhoepen/ricardo-dev',
   socials: [
