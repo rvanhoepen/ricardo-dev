@@ -32,7 +32,7 @@ Three sections, for now:
 
 ## How it's built
 
-The site is built with [Astro](https://astro.build). Every page is plain HTML at build time. JavaScript is limited to small scripts for the theme picker, the contact form and conveniences like copy buttons on code, plus Cloudflare Turnstile for spam protection on the homepage. The contact form is also the only part that runs on a server: a Cloudflare Worker that checks for spam and emails me your message.
+The site is built with [Astro](https://astro.build). Every page is plain HTML at build time. JavaScript is limited to small scripts for the theme picker, the contact form and conveniences like copy buttons on code, plus Cloudflare Turnstile for spam protection, which only loads once you start filling in the contact form. The contact form is also the only part that runs on a server: a Cloudflare Worker that checks for spam and emails me your message.
 
 Posts are Markdown (or MDX) files with a bit of frontmatter, validated by a schema:
 

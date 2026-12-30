@@ -21,7 +21,7 @@
 - **Writing and projects** as Markdown/MDX content collections, validated by a schema. Drafts show up locally and never make it to production.
 - **Code blocks** highlighted by Shiki at build time, with line highlights and diffs.
 - **A contact form** with no third-party services: an Astro Action on a Cloudflare Worker, a honeypot, a rate limit, Turnstile, and Cloudflare's email binding.
-- **Barely any JavaScript.** Pages are plain HTML. Scripts are limited to the theme picker, the contact form (with Cloudflare Turnstile), and copy buttons and a table of contents on posts.
+- **Barely any JavaScript.** Pages are plain HTML. Scripts are limited to the theme picker, the contact form (with Cloudflare Turnstile, loaded only once someone starts using the form), and copy buttons and a table of contents on posts.
 - **The boring essentials:** RSS feed, sitemap, social preview image, a 404 page, and responsive images.
 
 ## Built with
