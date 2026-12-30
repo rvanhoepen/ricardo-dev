@@ -1,0 +1,114 @@
+---
+/**
+ * Adds a copy button to every code block in `.prose`. Rendered once per page;
+ * the buttons are created by the script, so without JavaScript there are none.
+ */
+---
+
+<p class="visually-hidden" role="status" data-copy-status></p>
+
+<script>
+  const COPIED_FOR_MS = 2000;
+
+  /** The code as it should be pasted: lines marked as removed in a diff are left out. */
+  function codeText(pre: HTMLPreElement) {
+    const lines = pre.querySelectorAll('.line');
+    if (lines.length === 0) return pre.innerText;
+    return [...lines]
+      .filter((line) => !line.classList.contains('remove'))
+      .map((line) => (line.textContent ?? '').trimEnd())
+      .join('\n');
+  }
+
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  const announce = (message: string) => {
+    if (status) status.textContent = message;
+  };
+
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    // Wrap the block, so the button stays put while the code scrolls sideways.
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-block__copy';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label', 'Copy code');
+    wrapper.appendChild(button);
+
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeText(pre));
+        button.textContent = 'Copied';
+        button.dataset.state = 'copied';
+        announce('Code copied to the clipboard');
+      } catch {
+        button.textContent = 'Press Ctrl+C';
+        button.dataset.state = 'error';
+        announce('Couldn’t copy. The code is selected: press Ctrl+C to copy it.');
+        // Select the code, so copying by hand is one keystroke away.
+        window.getSelection()?.selectAllChildren(pre);
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = 'Copy';
+        delete button.dataset.state;
+        announce('');
+      }, COPIED_FOR_MS);
+    });
+  }
+</script>
+
+<style is:global>
+  .code-block {
+    position: relative;
+
+    & > pre {
+      margin: 0;
+    }
+  }
+
+  .code-block__copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.4rem;
+    background: var(--color-bg);
+    color: var(--color-muted);
+    font: inherit;
+    font-size: var(--step--2);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      opacity 150ms,
+      color 150ms,
+      border-color 150ms;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    &[data-state='copied'] {
+      color: var(--color-accent);
+    }
+
+    /* With a mouse, show it on hover; touch screens always show it. */
+    @media (hover: hover) {
+      opacity: 0;
+
+      .code-block:hover &,
+      &:focus-visible,
+      &[data-state] {
+        opacity: 1;
+      }
+    }
+  }
+</style>

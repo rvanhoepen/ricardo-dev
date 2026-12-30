@@ -1,0 +1,181 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+// The footnotes section has a heading for screen readers only; leave it out.
+const items = headings.filter(
+  (heading) => (heading.depth === 2 || heading.depth === 3) && heading.slug !== 'footnote-label',
+);
+---
+
+{/*
+  One element for every screen size: a collapsible box above the post on small
+  screens, and an always-open sidebar that follows the page on wide ones.
+*/}
+<nav class="toc" aria-labelledby="toc-title" data-toc>
+  <details>
+    <summary id="toc-title">On this page</summary>
+    <ol role="list">
+      {items.map((heading) => (
+        <li class={`toc__item toc__item--${heading.depth}`}>
+          <a href={`#${heading.slug}`}>{heading.text}</a>
+        </li>
+      ))}
+    </ol>
+  </details>
+</nav>
+
+<script>
+  const wide = window.matchMedia('(width >= 66rem)');
+
+  for (const toc of document.querySelectorAll<HTMLElement>('[data-toc]')) {
+    const details = toc.querySelector('details');
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const headings = links
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter((heading): heading is HTMLElement => heading !== null);
+
+    // Always open in the sidebar; collapsed by default above the post.
+    const syncOpen = () => {
+      if (details) details.open = wide.matches;
+    };
+    syncOpen();
+    wide.addEventListener('change', syncOpen);
+
+    toc.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      // The sidebar's heading is a label, not a toggle.
+      if (wide.matches && target.closest('summary')) event.preventDefault();
+      // On small screens, close the box after jumping to a section.
+      if (!wide.matches && details && target.closest('a')) details.open = false;
+    });
+
+    // Highlight the section being read: the last heading above the top fifth
+    // of the viewport.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.2;
+      let current = -1;
+      headings.forEach((heading, index) => {
+        if (heading.getBoundingClientRect().top <= line) current = index;
+      });
+      // At the very bottom, the last section is the current one even if its
+      // heading never reaches the line.
+      const atEnd = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+      if (atEnd) current = headings.length - 1;
+
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
+</script>
+
+<style>
+  .toc {
+    font-size: var(--step--1);
+
+    & details {
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      background: var(--color-surface);
+    }
+
+    & summary {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    & ol {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0 1rem 1rem;
+      list-style: none;
+    }
+
+    & a {
+      display: block;
+      color: var(--color-muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-accent);
+      }
+
+      /* Colour only: a bolder weight would reflow the text as you scroll. */
+      &[aria-current] {
+        color: var(--color-text);
+      }
+    }
+
+    & .toc__item--3 {
+      padding-inline-start: 1rem;
+    }
+
+    /* Sidebar: no box, a thin rule marks the current section. */
+    @media (width >= 66rem) {
+      position: sticky;
+      top: var(--space-m);
+      max-height: calc(100dvh - 2 * var(--space-m));
+      overflow-y: auto;
+
+      & details {
+        border: 0;
+        background: none;
+      }
+
+      & summary {
+        padding: 0 0 0.75rem;
+        cursor: default;
+        color: var(--color-muted);
+        font-size: var(--step--2);
+        letter-spacing: 0.08em;
+        list-style: none;
+        pointer-events: none;
+        text-transform: uppercase;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+      }
+
+      & ol {
+        gap: 0;
+        padding: 0;
+        border-inline-start: 1px solid var(--color-border);
+      }
+
+      & a {
+        margin-inline-start: -1px;
+        padding: 0.3rem 0 0.3rem 1rem;
+        border-inline-start: 2px solid transparent;
+
+        &[aria-current] {
+          border-inline-start-color: var(--color-accent);
+        }
+      }
+
+      & .toc__item--3 a {
+        padding-inline-start: 2rem;
+      }
+
+      & .toc__item--3 {
+        padding-inline-start: 0;
+      }
+    }
+  }
+</style>
