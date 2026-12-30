@@ -31,7 +31,7 @@ Three sections, for now:
 
 ## How it's built
 
-The site is built with [Astro](https://astro.build). Every page is plain HTML at build time, and the only JavaScript that ships is the small script behind the theme picker.
+The site is built with [Astro](https://astro.build). Every page is plain HTML at build time. The only JavaScript is a small script behind the theme picker and the contact form, which is also the only part that runs on a server: a Cloudflare Worker that checks for spam and emails me your message.
 
 Posts are Markdown (or MDX) files with a bit of frontmatter, validated by a schema:
 

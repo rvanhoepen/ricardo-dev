@@ -22,6 +22,7 @@ I wanted a place on the web that's mine: somewhere to write, keep track of proje
 - **Plain CSS** with custom properties. No framework, no utility classes.
 - **Oxlint and Oxfmt** for linting and formatting, plus `astro check` for types.
 - **GitHub Actions** to check formatting, lint, types and the build on every push.
+- **Cloudflare Workers** to host it. Pages are static; only the contact form runs code, with Turnstile for spam and Email Service to deliver messages.
 
 ## Decisions
 
@@ -42,6 +43,10 @@ The code is MIT, so anyone can borrow it. The writing is CC BY-NC 4.0: share it 
 - **Disappearing spaces.** Astro's compiler dropped the whitespace at some line breaks between inline links, which glued words together in the footer. The fix was explicit `{' '}` spaces.
 - **A theme button that grows.** The button expands on hover to reveal its label. Growing the grid column from `0fr` to `1fr` animates it to the text's natural width without hard-coding one.
 
+### A contact form that doesn't need a mail provider
+
+The form posts to an Astro Action running on the Worker. It checks a hidden honeypot field, a rate limit of three messages a minute, and a Turnstile token, then sends the message with Cloudflare's email binding. The binding can only send from one address to one address, so even a bug can't turn it into a spam relay. Locally the binding is simulated, so testing it never sends real email.
+
 ## What's next
 
-An RSS feed, a sitemap, social preview images, and tag pages for the blog.
+Tag pages for the blog, per-post social images, and a copy button for code blocks.

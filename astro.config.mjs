@@ -1,16 +1,50 @@
 // @ts-check
+import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import {
   transformerMetaHighlight,
   transformerNotationDiff,
   transformerNotationHighlight,
 } from '@shikijs/transformers';
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
+
+if (process.env.NODE_ENV === 'production' && !process.env.PUBLIC_TURNSTILE_SITE_KEY) {
+  console.warn(
+    '⚠ PUBLIC_TURNSTILE_SITE_KEY is not set: the contact form uses the Turnstile test key.',
+  );
+}
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ricardo.dev',
-  integrations: [mdx()],
+  // Pages stay static; only the contact form action runs on the Worker.
+  adapter: cloudflare({
+    // Optimise images at build time. Every page is prerendered, so there's no
+    // need for the Cloudflare Images binding at runtime.
+    imageService: 'compile',
+  }),
+  // No sessions, so no KV namespace to provision.
+  session: false,
+  env: {
+    schema: {
+      // Public Turnstile site key, baked into the page at build time. The
+      // default is Cloudflare's test key, which always passes; set the real
+      // key in the build environment for production.
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({
+        context: 'client',
+        access: 'public',
+        default: '1x00000000000000000000AA',
+      }),
+    },
+  },
+  integrations: [
+    mdx(),
+    sitemap({
+      // Favicons and the 404 page don't belong in search results.
+      filter: (page) => !page.includes('/favicons/') && !page.endsWith('/404/'),
+    }),
+  ],
   markdown: {
     shikiConfig: {
       // Both palettes are emitted as CSS variables (--shiki-light / --shiki-dark)
