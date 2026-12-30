@@ -1,0 +1,189 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedProjects, statusLabels } from '@/lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { name, summary, stack, links, status, startDate } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={name} description={summary} type="article">
+  <article>
+    <header class="project-header">
+      <p class="project-meta">
+        <span class={`status status--${status}`}>{statusLabels[status]}</span>
+        <span>
+          Since <time datetime={startDate.toISOString()}>{startDate.getFullYear()}</time>
+        </span>
+      </p>
+      <h1>{name}</h1>
+      <p class="project-summary">{summary}</p>
+
+      <dl class="project-facts">
+        {stack.length > 0 && (
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <ul role="list" class="stack">
+                {stack.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {(links.live || links.repo) && (
+          <div>
+            <dt>Links</dt>
+            <dd class="project-links">
+              {links.live && <a href={links.live}>Visit site ↗</a>}
+              {links.repo && <a href={links.repo}>Source code ↗</a>}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="project-footer">
+      <a href="/projects/">← Back to all projects</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-header {
+    max-width: var(--measure);
+    padding-block: var(--space-l) var(--space-m);
+    margin-block-end: var(--space-m);
+    border-block-end: 1px solid var(--color-border);
+
+    & h1 {
+      margin: 0.75rem 0 0;
+      font-size: var(--step-4);
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.15em 0.7em;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-weight: 500;
+
+    &::before {
+      content: '';
+      width: 0.5em;
+      height: 0.5em;
+      border-radius: 50%;
+      background: var(--color-muted);
+    }
+  }
+
+  .status--active::before {
+    background: var(--color-accent);
+  }
+
+  .status--maintained::before {
+    background: var(--color-accent-2);
+  }
+
+  .project-summary {
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+    font-size: var(--step-1);
+  }
+
+  .project-facts {
+    display: grid;
+    gap: 1rem;
+    margin: var(--space-m) 0 0;
+
+    & > div {
+      display: grid;
+      gap: 0.35rem 1.5rem;
+
+      @media (width >= 40rem) {
+        grid-template-columns: 5rem 1fr;
+        align-items: baseline;
+      }
+    }
+
+    & dt {
+      color: var(--color-muted);
+      font-size: var(--step--2);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    & dd {
+      margin: 0;
+    }
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      padding: 0.15em 0.65em;
+      border-radius: 999px;
+      background: var(--color-surface);
+      color: var(--color-accent);
+      font-size: var(--step--1);
+      font-weight: 500;
+    }
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-weight: 500;
+  }
+
+  .project-footer {
+    max-width: var(--measure);
+    margin-block-start: var(--space-l);
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--color-border);
+    font-weight: 500;
+  }
+</style>

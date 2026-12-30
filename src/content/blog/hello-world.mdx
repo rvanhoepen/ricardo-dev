@@ -1,0 +1,148 @@
+---
+title: Hello world!
+description: The lights are on. A quick tour of the new site, how it's built, and what I plan to write about.
+pubDate: 2026-12-02 00:10:00
+updatedDate: 2026-12-30 12:00:00
+tags: [meta, astro, css]
+---
+
+import Figure from '@/components/Figure.astro';
+import homepage from '@/assets/blog/hello-world/homepage.png';
+import mobileThemes from '@/assets/blog/hello-world/mobile-themes.png';
+import themePicker from '@/assets/blog/hello-world/theme-picker.png';
+
+Hey there, and welcome! This is the first post on **ricardo.dev**, my new corner of the internet. I'll use it to write about code, the tools I use, and whatever I'm figuring out at the moment.
+
+This post is a quick tour of the site, and doubles as a test page for everything a post can contain: images, code, tables, quotes and footnotes.
+
+<Figure
+  src={homepage}
+  alt="The ricardo.dev homepage in the light Paper theme, with a large serif heading reading Hi, I'm Ricardo."
+  caption="The homepage in the default light theme."
+/>
+
+## What's here
+
+Three sections, for now:
+
+1. **Writing**: posts like this one, grouped by year.
+2. **Projects**: things I've built, each with a write-up of the stack, the decisions, and what went wrong. The first one is [this site](/projects/ricardo-dev/).
+3. **About**: who I am and how to reach me.
+
+## How it's built
+
+The site is built with [Astro](https://astro.build). Every page is plain HTML at build time, and the only JavaScript that ships is the small script behind the theme picker.
+
+Posts are Markdown (or MDX) files with a bit of frontmatter, validated by a schema:
+
+```ts
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: ['**/*.{md,mdx}', '!**/_*'] }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+```
+
+If a post is missing a title, or has a date that isn't a date, the build fails instead of publishing something broken.
+
+### Drafts
+
+Drafts show up while I'm writing locally and disappear from production builds. The whole filter is one line:
+
+```ts {3}
+export async function getPublishedPosts() {
+  const posts = await getCollection('blog', ({ data }) => {
+    return import.meta.env.PROD ? !data.draft : true;
+  });
+
+  return posts.toSorted((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+```
+
+## Themes
+
+The site follows your operating system's light or dark setting by default. If you'd rather pick, use the theme button in the top right. There are two light themes, two dark ones, and your choice is remembered.
+
+<Figure
+  src={themePicker}
+  alt="The theme menu open over the dark blue Night swim theme, listing System, Paper, Ink, Marmalade and Night swim."
+>
+  The theme menu, here in **Night swim**. Each option shows a swatch of its background and accent
+  colours.
+</Figure>
+
+Every colour is a CSS custom property. The default theme defines each one once with `light-dark()`, so it switches with the system setting:
+
+```css
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#fbf8f3, #16171b);
+  --color-text: light-dark(#1d1b18, #ecebe8);
+  --color-accent: light-dark(#2f5bea, #8aa4ff);
+}
+```
+
+A named theme only has to override those same properties. Even the code blocks on this page follow along, because each token's colour is picked with `light-dark()` too.
+
+```css
+[data-theme='nightswim'] {
+  color-scheme: dark;
+
+  --color-bg: #0b1730;
+  --color-text: #e8f1ff;
+  --color-accent: #3b82f6; /* [!code --] */
+  --color-accent: #ff7ab6; /* [!code ++] */
+}
+```
+
+To avoid a flash of the wrong colours, a tiny inline script in the `<head>` applies the saved theme before the page is drawn:
+
+```astro
+<script is:inline define:vars={{ storageKey: THEME_STORAGE_KEY }}>
+  const theme = localStorage.getItem(storageKey);
+  if (theme) document.documentElement.dataset.theme = theme; // [!code highlight]
+</script>
+```
+
+<Figure
+  src={mobileThemes}
+  alt="Three phone screenshots of the ricardo.dev project page, side by side, in the Paper, Marmalade and Night swim themes."
+  caption="The same page on a phone in Paper, Marmalade and Night swim."
+/>
+
+## The toolbox
+
+| Job              | Tool          | Why                                  |
+| :--------------- | :------------ | :----------------------------------- |
+| Framework        | Astro         | Static by default, great for content |
+| Linting          | Oxlint        | Fast, with type-aware rules          |
+| Formatting       | Oxfmt         | Same toolchain as the linter         |
+| Type checking    | `astro check` | Catches mistakes in `.astro` files   |
+| Hosting the code | GitHub        | CI runs on every push                |
+
+Before every commit, a Git hook runs the same checks as CI:
+
+```bash
+npm run fmt:check && npm run lint && npm run check
+```
+
+If anything fails, the commit is blocked. Press <kbd>Ctrl</kbd> + <kbd>C</kbd>, fix it, try again.
+
+## What I'll write about
+
+> The best way to learn something is to explain it to someone else.
+
+That's the plan, anyway. Expect posts about front-end development, CSS tricks I've picked up, tooling, and the occasional project write-up.[^1]
+
+---
+
+Thanks for reading the very first post. If you have thoughts, questions, or just want to say hi, [send me an email](mailto:hello@ricardo.dev).
+
+[^1]: And probably a post about rebuilding this site, sooner or later. That's tradition.

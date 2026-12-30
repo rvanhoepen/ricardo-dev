@@ -1,0 +1,218 @@
+---
+import { THEME_STORAGE_KEY, themes } from '@/lib/themes';
+---
+
+<div class="theme-picker">
+  <button
+    class="theme-toggle"
+    type="button"
+    popovertarget="theme-menu"
+    aria-label="Choose a colour theme"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+    </svg>
+    <span class="theme-toggle__label" aria-hidden="true">
+      <span>Theme</span>
+    </span>
+  </button>
+</div>
+
+<div id="theme-menu" class="theme-menu" popover data-storage-key={THEME_STORAGE_KEY}>
+  <p class="theme-menu__title">Colour theme</p>
+  <ul role="list">
+    {themes.map((theme) => (
+      <li>
+        <button
+          class="theme-option"
+          type="button"
+          data-theme-option={theme.id}
+          aria-pressed="false"
+        >
+          <span
+            class="theme-option__swatch"
+            style={`--swatch-a: ${theme.swatch[0]}; --swatch-b: ${theme.swatch[1]}`}
+            aria-hidden="true"
+          />
+          {theme.label}
+        </button>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('#theme-menu');
+  const storageKey = menu?.dataset.storageKey ?? 'theme';
+  const options = document.querySelectorAll<HTMLButtonElement>('[data-theme-option]');
+
+  function applyTheme(theme: string) {
+    if (theme === 'system') {
+      delete document.documentElement.dataset.theme;
+      localStorage.removeItem(storageKey);
+    } else {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem(storageKey, theme);
+    }
+
+    for (const option of options) {
+      option.setAttribute('aria-pressed', String(option.dataset.themeOption === theme));
+    }
+
+    // Match the tab icon to the theme. System uses the default, OS-aware icon.
+    document
+      .querySelector('#favicon')
+      ?.setAttribute('href', theme === 'system' ? '/favicon.svg' : `/favicons/${theme}.svg`);
+  }
+
+  applyTheme(localStorage.getItem(storageKey) ?? 'system');
+
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      applyTheme(option.dataset.themeOption ?? 'system');
+    });
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45em;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--step--1);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      border-color 150ms,
+      color 150ms,
+      padding 300ms var(--ease);
+
+    & svg {
+      transition: rotate 400ms var(--ease);
+    }
+  }
+
+  /* The label is collapsed to zero width and slides open on hover, keyboard
+     focus, or while the menu is open. Animating grid columns from 0fr to 1fr
+     lets the button grow to the text's natural width. */
+  .theme-toggle__label {
+    display: grid;
+    grid-template-columns: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-columns 300ms var(--ease),
+      opacity 200ms;
+
+    & > span {
+      min-width: 0;
+      overflow: hidden;
+      padding-inline-start: 0;
+      white-space: nowrap;
+      transition: padding 300ms var(--ease);
+    }
+  }
+
+  .theme-picker {
+    display: flex;
+  }
+
+  /* Touch screens can't hover, so there the button stays a compact icon. */
+  @media (hover: hover) and (pointer: fine) {
+    .theme-toggle:is(:hover, :focus-visible),
+    .theme-picker:has(+ .theme-menu:popover-open) .theme-toggle {
+      padding-inline-end: 0.8em;
+
+      & svg {
+        rotate: 180deg;
+      }
+
+      & .theme-toggle__label {
+        grid-template-columns: 1fr;
+        opacity: 1;
+      }
+
+      & .theme-toggle__label > span {
+        padding-inline-start: 0.4em;
+      }
+    }
+  }
+
+  .theme-toggle:is(:hover, :focus-visible),
+  .theme-picker:has(+ .theme-menu:popover-open) .theme-toggle {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .theme-menu {
+    inset: auto;
+    top: 4.5rem;
+    right: max(1rem, calc((100vw - var(--page-max)) / 2));
+    margin: 0;
+    padding: 0.75rem;
+    min-width: 13rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 1rem 2.5rem -1rem rgb(0 0 0 / 0.35);
+
+    & ul {
+      display: grid;
+      gap: 0.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+
+  .theme-menu__title {
+    margin: 0 0 0.5rem 0.5rem;
+    color: var(--color-muted);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .theme-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.45rem 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--step--1);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-bg);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--color-bg);
+      font-weight: 600;
+    }
+  }
+
+  .theme-option__swatch {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--swatch-a) 50%, var(--swatch-b) 50%);
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate } from '@/lib/format';
 import { getPublishedPosts } from '@/lib/posts';
 
 interface Props {
@@ -17,8 +19,94 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
 const { Content } = await render(post);
+
+const wasUpdated = updatedDate && updatedDate.valueOf() !== pubDate.valueOf();
 ---
 
-<h1>{post.data.title}</h1>
-<Content />
+<BaseLayout title={title} description={description} type="article">
+  <article>
+    <header class="post-header">
+      <p class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {wasUpdated && (
+          <span>
+            · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+          </span>
+        )}
+      </p>
+      <h1>{title}</h1>
+      <p class="post-description">{description}</p>
+      {tags.length > 0 && (
+        <ul class="tags" role="list" aria-label="Tags">
+          {tags.map((tag) => (
+            <li>#{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-footer">
+      <a href="/blog/">← Back to all posts</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-header {
+    max-width: var(--measure);
+    padding-block: var(--space-l) var(--space-m);
+    margin-block-end: var(--space-m);
+    border-block-end: 1px solid var(--color-border);
+
+    & h1 {
+      margin: 0.5rem 0 0;
+      font-size: var(--step-4);
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .post-meta {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-description {
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+    font-size: var(--step-1);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      padding: 0.15em 0.65em;
+      border-radius: 999px;
+      background: var(--color-surface);
+      color: var(--color-accent);
+      font-size: var(--step--1);
+      font-weight: 500;
+    }
+  }
+
+  .post-footer {
+    max-width: var(--measure);
+    margin-block-start: var(--space-l);
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--color-border);
+    font-weight: 500;
+  }
+</style>

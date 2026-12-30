@@ -1,16 +1,177 @@
 ---
+import PostList from '@/components/PostList.astro';
+import ProjectGrid from '@/components/ProjectGrid.astro';
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedPosts } from '@/lib/posts';
+import { getPinnedProjects } from '@/lib/projects';
+
+const latestPosts = (await getPublishedPosts()).slice(0, 5);
+const pinnedProjects = await getPinnedProjects();
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">Hello, world</p>
+    <h1 id="hero-title">
+      Hi, I’m <em>Ricardo</em>
+      <span class="hero__dot">.</span>
+    </h1>
+    <!-- TODO: replace with a real intro. -->
+    <p class="hero__lede">
+      I’m a developer who enjoys building things for the web. This is my corner of the internet,
+      where I write about code, tools, and whatever I’m figuring out at the moment.
+    </p>
+    <p class="hero__links">
+      <a href="/about/">More about me</a>
+      <a href="/blog/">Read the blog</a>
+    </p>
+  </section>
+
+  <section class="home-section" aria-labelledby="writing-title">
+    <div class="section-head">
+      <h2 id="writing-title">Latest writing</h2>
+      <a href="/blog/">All posts →</a>
+    </div>
+    <PostList posts={latestPosts} />
+  </section>
+
+  <section class="home-section" aria-labelledby="projects-title">
+    <div class="section-head">
+      <h2 id="projects-title">Projects</h2>
+      <a href="/projects/">All projects →</a>
+    </div>
+    <ProjectGrid projects={pinnedProjects} />
+  </section>
+
+  <section class="home-section contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Say hello</h2>
+    <p>Got a question, an idea, or just want to chat? My inbox is open.</p>
+    <a class="contact__email" href={`mailto:${site.email}`}>
+      {site.email}
+    </a>
+    <ul class="contact__socials" role="list">
+      {site.socials.map((social) => (
+        <li>
+          <a href={social.href} rel="me">
+            {social.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-xl) var(--space-l);
+
+    & h1 {
+      margin: 0;
+      font-size: var(--step-5);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+    }
+
+    & em {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+  }
+
+  .hero__dot {
+    color: var(--color-accent-2);
+  }
+
+  .hero__lede {
+    max-width: 42ch;
+    margin: var(--space-m) 0 0;
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: var(--space-m) 0 0;
+
+    & a {
+      padding: 0.55em 1.1em;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      color: var(--color-text);
+      font-weight: 500;
+      text-decoration: none;
+      transition:
+        border-color 150ms,
+        background-color 150ms,
+        color 150ms;
+    }
+
+    & a:first-child {
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+
+    & a:hover {
+      border-color: var(--color-accent);
+    }
+
+    & a:not(:first-child):hover {
+      color: var(--color-accent);
+    }
+  }
+
+  .home-section {
+    margin-block-start: var(--space-l);
+  }
+
+  .contact {
+    padding: var(--space-l) var(--space-m);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    text-align: center;
+
+    & h2 {
+      margin: 0;
+      font-size: var(--step-4);
+      font-style: italic;
+    }
+
+    & p {
+      margin: 0.75rem auto 0;
+      color: var(--color-muted);
+    }
+  }
+
+  .contact__email {
+    display: inline-block;
+    margin-block-start: 1.25rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    & a {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
+    & a:hover {
+      color: var(--color-accent);
+    }
+  }
+</style>

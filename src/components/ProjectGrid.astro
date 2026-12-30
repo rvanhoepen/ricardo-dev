@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import ProjectCard from '@/components/ProjectCard.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ul class="projects" role="list">
+  {projects.map((project) => (
+    <li>
+      <ProjectCard project={project} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

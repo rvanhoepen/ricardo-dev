@@ -23,6 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/compiler-rs": "^0.5.3",
+    "@shikijs/transformers": "^4.8.3",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "simple-git-hooks": "^2.14.0",

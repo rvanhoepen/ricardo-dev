@@ -1,0 +1,54 @@
+---
+import PostList from '@/components/PostList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedPosts } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+
+// Posts are already sorted newest first, so groups come out in order.
+const byYear = Map.groupBy(posts, (post) => post.data.pubDate.getFullYear());
+---
+
+<BaseLayout title="Writing" description="Articles and notes by Ricardo van Hoepen.">
+  <header class="page-intro">
+    <p class="eyebrow">Blog</p>
+    <h1>Writing</h1>
+    <p>Thoughts on code, the web, and the things I learn along the way.</p>
+  </header>
+
+  {[...byYear].map(([year, yearPosts]) => (
+    <section class="year" aria-labelledby={`year-${year}`}>
+      <h2 id={`year-${year}`}>{year}</h2>
+      <PostList posts={yearPosts} shortDates />
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .page-intro {
+    padding-block: var(--space-l) var(--space-m);
+
+    & h1 {
+      margin: 0;
+      font-size: var(--step-4);
+    }
+
+    & p:last-child {
+      max-width: 50ch;
+      margin: 0.75rem 0 0;
+      color: var(--color-muted);
+      font-size: var(--step-1);
+    }
+  }
+
+  .year {
+    margin-block-start: var(--space-m);
+
+    & h2 {
+      margin: 0 0 1.25rem;
+      color: var(--color-accent-2);
+      font-size: var(--step-2);
+      font-style: italic;
+    }
+  }
+</style>

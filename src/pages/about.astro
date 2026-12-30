@@ -1,0 +1,38 @@
+---
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description={`About ${site.name}.`}>
+  <header class="page-intro">
+    <p class="eyebrow">About</p>
+    <h1>A bit about me</h1>
+  </header>
+
+  <!-- TODO: replace with your own story. -->
+  <div class="prose">
+    <p>
+      I’m Ricardo, a developer who likes the web, well-made tools, and writing things down so I
+      don’t forget them.
+    </p>
+    <p>
+      This page is a placeholder. Use it for who you are, what you do, what you’re into outside of
+      work, and how people can reach you.
+    </p>
+    <h2>Get in touch</h2>
+    <p>
+      The best way to reach me is by email at <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    padding-block: var(--space-l) var(--space-m);
+
+    & h1 {
+      margin: 0;
+      font-size: var(--step-4);
+    }
+  }
+</style>
