@@ -88,6 +88,9 @@
 html {
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
+  /* Always reserve the scrollbar's space, so the header doesn't shift
+     sideways between short pages and long ones. */
+  scrollbar-gutter: stable;
 }
 
 body {
