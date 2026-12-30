@@ -12,7 +12,7 @@
   --color-muted: light-dark(#6b655c, #9b9ba1);
   --color-border: light-dark(#e3dccf, #2c2f36);
   --color-accent: light-dark(#2f5bea, #8aa4ff);
-  --color-accent-2: light-dark(#e8590c, #ffb070);
+  --color-accent-2: light-dark(#ba470a, #ffb070);
   --color-on-accent: light-dark(#ffffff, #10121a);
 }
 
@@ -32,7 +32,7 @@
   --color-text: #3a1f0b;
   --color-muted: #8a5a33;
   --color-border: #f1cf9c;
-  --color-accent: #d24d06;
+  --color-accent: #b94405;
   --color-accent-2: #7a3ea8;
   --color-on-accent: #fff8ee;
 }
@@ -462,7 +462,6 @@ pre {
 
   &.remove {
     background: color-mix(in srgb, #cf222e 12%, transparent);
-    opacity: 0.75;
 
     &::before {
       content: '−';

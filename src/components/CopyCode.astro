@@ -72,6 +72,14 @@
     }
   }
 
+  /* Touch screens always show the button, so make room for it above the code
+     instead of covering the first line. (.prose pre sets the usual padding.) */
+  @media (hover: none) {
+    .prose .code-block > pre {
+      padding-block-start: 2.6rem;
+    }
+  }
+
   .code-block__copy {
     position: absolute;
     top: 0.5rem;

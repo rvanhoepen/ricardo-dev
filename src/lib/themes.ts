@@ -21,7 +21,7 @@ export const themes = [
     id: 'marmalade',
     label: 'Marmalade',
     swatch: ['#fff4e0', '#e2560b'],
-    logo: { bg: '#d24d06', fg: '#fff8ee' },
+    logo: { bg: '#b94405', fg: '#fff8ee' },
   },
   {
     id: 'nightswim',
