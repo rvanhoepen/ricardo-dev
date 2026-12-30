@@ -12,7 +12,7 @@ import themePicker from '@/assets/blog/hello-world/theme-picker.png';
 
 Hey there, and welcome! This is the first post on **ricardo.dev**, my new corner of the internet. I'll use it to write about code, the tools I use, and whatever I'm figuring out at the moment.
 
-This post is a quick tour of the site, and doubles as a test page for everything a post can contain: images, code, tables, quotes and footnotes.
+This post is a quick tour of the site.
 
 <Figure
   src={homepage}
@@ -25,12 +25,12 @@ This post is a quick tour of the site, and doubles as a test page for everything
 Three sections, for now:
 
 1. **Writing**: posts like this one, grouped by year.
-2. **Projects**: things I've built, each with a write-up of the stack, the decisions, and what went wrong. The first one is [this site](/projects/ricardo-dev/).
+2. **Projects**: things I've built, each with a write-up of the stack and the decisions behind it. They include [Harpeek](/projects/harpeek/) and [this site](/projects/ricardo-dev/).
 3. **About**: who I am and how to reach me.
 
 ## How it's built
 
-The site is built with [Astro](https://astro.build). Every page is plain HTML at build time. The only JavaScript is a small script behind the theme picker and the contact form, which is also the only part that runs on a server: a Cloudflare Worker that checks for spam and emails me your message.
+The site is built with [Astro](https://astro.build). Every page is plain HTML at build time. JavaScript is limited to small scripts for the theme picker, the contact form and conveniences like copy buttons on code, plus Cloudflare Turnstile for spam protection on the homepage. The contact form is also the only part that runs on a server: a Cloudflare Worker that checks for spam and emails me your message.
 
 Posts are Markdown (or MDX) files with a bit of frontmatter, validated by a schema:
 
@@ -132,7 +132,7 @@ Before every commit, a Git hook runs the same checks as CI:
 npm run fmt:check && npm run lint && npm run check
 ```
 
-If anything fails, the commit is blocked. Press <kbd>Ctrl</kbd> + <kbd>C</kbd>, fix it, try again.
+If anything fails, the commit is blocked. Fix it and commit again.
 
 ## What I'll write about
 
