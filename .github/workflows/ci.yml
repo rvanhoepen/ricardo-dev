@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel superseded pull request runs, but never interrupt a deploy.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -16,6 +17,8 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CF_SEND_TELEMETRY: 'false'
     steps:
       - uses: actions/checkout@v7
 
@@ -37,3 +40,30 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Public key: works as a repository variable or a secret.
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY || secrets.PUBLIC_TURNSTILE_SITE_KEY }}
+
+      # Validates the build without uploading anything or needing credentials,
+      # so it also runs for pull requests from forks.
+      - name: Check deploy
+        run: npx cf deploy --prebuilt --dry-run
+
+      # Deploys the exact build checked above, only for pushes to main.
+      - name: Deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          # The Turnstile secret can live in Cloudflare instead. Only send it
+          # when the repository secret is set.
+          if [ -n "$TURNSTILE_SECRET_KEY" ]; then
+            umask 077
+            printf 'TURNSTILE_SECRET_KEY=%s\n' "$TURNSTILE_SECRET_KEY" > .secrets
+            npx cf deploy --prebuilt --secrets-file .secrets
+            rm -f .secrets
+          else
+            npx cf deploy --prebuilt
+          fi
