@@ -8,6 +8,7 @@ status: active
 startDate: 2026-12-29
 pinned: true
 order: 1
+draft: true # until the repository is public
 ---
 
 ## What it does

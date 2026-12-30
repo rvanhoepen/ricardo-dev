@@ -6,7 +6,6 @@ I work across the stack, with a growing interest in backend engineering, distrib
 
 In my spare time, I build open-source developer tools and explore programming languages, currently Go and [Blood](https://blood-lang.org). Some recent projects:
 
-- [Netpeek](/projects/netpeek/): a network explorer for Linux that shows what's listening, what's connecting, and which processes are behind it.
 - [Harpeek](/projects/harpeek/): a fast, local CLI written in Blood for analysing and comparing HAR files, and catching sensitive data before you share a file.
 
 Away from the keyboard, I'm a husband, a father, a physical video game collector, and a servant to three cats.
