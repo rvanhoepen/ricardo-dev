@@ -1,0 +1,76 @@
+---
+# Copy this file to start a new post. Files starting with "_" are ignored.
+# Use .md instead of .mdx if the post doesn't need components like <Figure>.
+title: Post title
+description: One sentence for the post list, RSS feed and search results.
+pubDate: 2027-01-01
+# updatedDate: 2027-01-15 # only after a meaningful change
+tags: [tag, another-tag]
+draft: true # remove when it's ready
+---
+
+import Figure from '@/components/Figure.astro';
+// Put images in src/assets/blog/<post-slug>/ so they're optimised at build time.
+import screenshot from '@/assets/blog/post-slug/screenshot.png';
+
+Open with a sentence or two about what the post covers and why it matters.
+
+## A section heading
+
+Use `##` for sections and `###` below them. **Bold**, _italics_, `inline code`, [links](https://example.com) and ~~strikethrough~~ all work. Keyboard keys: <kbd>Ctrl</kbd> + <kbd>C</kbd>.
+
+### Images
+
+{/* Alt text describes the image; the caption adds context. */}
+
+<Figure
+  src={screenshot}
+  alt="What the image shows, for people who can't see it."
+  caption="A short caption."
+/>
+
+{/* For a caption with links or formatting, use the slot instead of the caption prop. */}
+
+<Figure src={screenshot} alt="What the image shows.">
+  A caption with **formatting** and a [link](https://example.com).
+</Figure>
+
+### Code
+
+Add a language after the backticks. Highlight lines with `{2}` or `{2-4}` after the language:
+
+```ts {2}
+function greet(name: string) {
+  return `Hello, ${name}!`;
+}
+```
+
+Or mark lines inside the block with a comment:
+
+```css
+.button {
+  color: red; /* [!code --] */
+  color: var(--color-accent); /* [!code ++] */
+  padding: 0.5rem 1rem; /* [!code highlight] */
+}
+```
+
+### Lists, tables and quotes
+
+1. Numbered
+2. List
+
+- Bullet
+- List
+
+| Column | Another | Aligned right |
+| :----- | :------ | ------------: |
+| Cell   | Cell    |            42 |
+
+> A quote, or a callout you want to stand apart.
+
+### Footnotes
+
+Add a marker in the text,[^1] and the note itself anywhere below. Notes are numbered in order and listed at the end of the post.
+
+[^1]: The footnote text. It links back to where it was referenced.

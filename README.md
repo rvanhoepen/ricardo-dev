@@ -21,7 +21,7 @@
 - **Writing and projects** as Markdown/MDX content collections, validated by a schema. Drafts show up locally and never make it to production.
 - **Code blocks** highlighted by Shiki at build time, with line highlights and diffs.
 - **A contact form** with no third-party services: an Astro Action on a Cloudflare Worker, a honeypot, a rate limit, Turnstile, and Cloudflare's email binding.
-- **Barely any JavaScript.** Pages are plain HTML. Scripts are limited to the theme picker and the contact form.
+- **Barely any JavaScript.** Pages are plain HTML. Scripts are limited to the theme picker, the contact form (with Cloudflare Turnstile), and copy buttons and a table of contents on posts.
 - **The boring essentials:** RSS feed, sitemap, social preview image, a 404 page, and responsive images.
 
 ## Built with
@@ -83,7 +83,7 @@ import screenshot from '@/assets/blog/my-post/screenshot.png';
 <Figure src={screenshot} alt="What the image shows" caption="A caption." />
 ```
 
-To start a project write-up, copy `src/content/projects/_template.md`. Files starting with `_` are ignored. Set `pinned: true` to show a project on the homepage, and `order` to sort pinned projects.
+To start a post, copy `src/content/blog/_template.mdx`: it has an example of everything a post can contain, from captioned images to highlighted code and footnotes. To start a project write-up, copy `src/content/projects/_template.md`. Files starting with `_` are ignored. Set `pinned: true` to show a project on the homepage, and `order` to sort pinned projects.
 
 ## Project structure
 
