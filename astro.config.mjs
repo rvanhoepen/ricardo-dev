@@ -23,6 +23,9 @@ export default defineConfig({
     // Optimise images at build time. Every page is prerendered, so there's no
     // need for the Cloudflare Images binding at runtime.
     imageService: 'compile',
+    // Prerender in Node rather than workerd, so build-time code can use Node
+    // libraries: the social preview images are drawn with satori and sharp.
+    prerenderEnvironment: 'node',
   }),
   // No sessions, so no KV namespace to provision.
   session: false,
@@ -42,14 +45,17 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Favicons and the 404 page don't belong in search results.
-      filter: (page) => !page.includes('/favicons/') && !page.endsWith('/404/'),
+      filter: (page) =>
+        !page.includes('/favicons/') && !page.includes('/og/') && !page.endsWith('/404/'),
     }),
   ],
   markdown: {
     shikiConfig: {
       // Both palettes are emitted as CSS variables (--shiki-light / --shiki-dark)
       // and picked with light-dark() in global.css, so code follows the site theme.
-      themes: { light: 'github-light', dark: 'github-dark' },
+      // The high-contrast light theme keeps every token at 4.5:1 or more on the
+      // cream code background; the regular one drops to 3:1.
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark' },
       defaultColor: false,
       transformers: [
         transformerMetaHighlight(), // ```js {2,4-5}

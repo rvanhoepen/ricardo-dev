@@ -3,10 +3,12 @@ import { render, type CollectionEntry } from 'astro:content';
 
 import BackLink from '@/components/BackLink.astro';
 import CopyCode from '@/components/CopyCode.astro';
+import StructuredData from '@/components/StructuredData.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatDate } from '@/lib/format';
 import { getPublishedPosts, readingTime } from '@/lib/posts';
+import { blogPosting, person } from '@/lib/structured-data';
 
 /** Posts with at least this many sections get a table of contents. */
 const TOC_MIN_SECTIONS = 3;
@@ -31,10 +33,28 @@ const minutes = readingTime(post.body);
 const sections = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const showToc = sections.length >= TOC_MIN_SECTIONS;
 
+const image = { src: `/og/blog/${post.id}.png`, alt: `${title}, a post by Ricardo van Hoepen` };
+const structuredData = [
+  blogPosting(
+    {
+      title,
+      description,
+      url: new URL(Astro.url.pathname, Astro.site),
+      image: new URL(image.src, Astro.site),
+      datePublished: pubDate,
+      dateModified: updatedDate,
+      tags,
+    },
+    Astro.site!,
+  ),
+  person(Astro.site!),
+];
+
 const wasUpdated = updatedDate && updatedDate.valueOf() !== pubDate.valueOf();
 ---
 
-<BaseLayout title={title} description={description} type="article">
+<BaseLayout title={title} description={description} type="article" image={image}>
+  <StructuredData slot="head" data={structuredData} />
   <article class:list={['post', { 'post--toc': showToc }]}>
     <header class="post-header">
       <p class="post-meta">

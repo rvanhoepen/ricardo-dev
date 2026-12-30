@@ -24,7 +24,12 @@ const { name, summary, stack, links, status, startDate } = project.data;
 const { Content } = await render(project);
 ---
 
-<BaseLayout title={name} description={summary} type="article">
+<BaseLayout
+  title={name}
+  description={summary}
+  type="article"
+  image={{ src: `/og/projects/${project.id}.png`, alt: `${name}: ${summary}` }}
+>
   <article>
     <header class="project-header">
       <p class="project-meta">
