@@ -5,6 +5,8 @@ pubDate: 2026-12-31
 tags: [ai, agents, year-in-review]
 ---
 
+Writing code got cheap this year. Knowing whether it's right didn't, and I think that gap will define 2027.
+
 It's the last day of the year, so here's a look back. When I think about 2026, one thing stands out: it felt like the beginning of the end of writing code by hand as the default.
 
 That's not because nobody used "AI" before. Plenty of us had autocomplete and chat windows open long before this year. But for most of 2026, writing the code yourself was still the default, and the AI helped. That's flipped. Going into 2027, almost everyone I know starts with an agent, and the code they write by hand is the exception (if there is any at all).
@@ -25,7 +27,7 @@ That cuts both ways. If anyone can get a project off the ground in an afternoon,
 
 But I think the developers who learn the new tools and bring their existing knowledge with them will pull ahead. The agent fills in the gaps, and if you pay attention you learn as you go instead of skipping the learning. Someone who knows what good software looks like can now ship it much faster than before, even working alone. Momentum is only useful if you're pointed in the right direction, and knowing the right direction is still our job.
 
-I experienced this firsthand towards the end of the year while building [Harpeek](https://github.com/rvanhoepen/harpeek), an open-source developer tool. What surprised me wasn't just how quickly I could build it, but how much time I could dedicate to architecture, edge cases, testing, and the overall experience of using it. The bottleneck was no longer writing the implementation. It was deciding what a good implementation looked like.
+I experienced this firsthand towards the end of the year while building [Harpeek](https://github.com/rvanhoepen/harpeek), an open-source developer tool. I spent far less time writing the implementation than deciding what a good one looked like: architecture, edge cases, testing and how it feels to use. I'll go into how that went, including what the agent got wrong, in tomorrow's post.
 
 That takes discipline and knowledge. An agent does what you ask, so you have to know what to ask. Telling it to "act like a senior engineer with 100 years of experience" doesn't make it one; the experience has to come from you. You still need to know your data structures and programming paradigms, so you can tell when the agent picks the wrong one. You need to know when test-driven development is the right approach, or when table-driven tests are a good fit. The agent can write all of it, and it can even recommend an approach, but you still need enough knowledge to judge whether that approach is right for the problem. And it takes discipline to read every diff, run the tests and say "not like that" when accepting what's there would be easier.
 
