@@ -1,0 +1,42 @@
+---
+import { Content } from '@/content/privacy.md';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate } from '@/lib/format';
+
+/** Change this whenever the policy itself changes, not for typo fixes. */
+const LAST_UPDATED = new Date('2026-12-31');
+---
+
+<BaseLayout
+  title="Privacy"
+  description="What data ricardo.dev handles, why, who processes it, how long it's kept, and your rights."
+>
+  <header class="page-intro">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="page-intro__meta">
+      Last updated <time datetime={LAST_UPDATED.toISOString()}>{formatDate(LAST_UPDATED)}</time>
+    </p>
+  </header>
+
+  <div class="prose">
+    <Content />
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    padding-block: var(--space-l) var(--space-m);
+
+    & h1 {
+      margin: 0;
+      font-size: var(--step-4);
+    }
+  }
+
+  .page-intro__meta {
+    margin: 0.75rem 0 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+  }
+</style>

@@ -66,6 +66,9 @@ import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
     </button>
     <p class="contact-form__status" role="status" aria-live="polite" data-status></p>
   </div>
+  <p class="contact-form__privacy field--full">
+    I'll only use your details to reply. See the <a href="/privacy/">privacy policy</a>.
+  </p>
 </form>
 
 <script>
@@ -360,6 +363,12 @@ import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
       opacity: 0.6;
       translate: none;
     }
+  }
+
+  .contact-form__privacy {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--step--1);
   }
 
   .contact-form__status {
