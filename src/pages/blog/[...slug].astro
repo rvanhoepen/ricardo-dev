@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 
 import BackLink from '@/components/BackLink.astro';
 import CopyCode from '@/components/CopyCode.astro';
+import PostNav from '@/components/PostNav.astro';
 import StructuredData from '@/components/StructuredData.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -15,18 +16,23 @@ const TOC_MIN_SECTIONS = 3;
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  /** The next older post, if any. */
+  previous?: CollectionEntry<'blog'>;
+  /** The next newer post, if any. */
+  next?: CollectionEntry<'blog'>;
 }
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
 
-  return posts.map((post) => ({
+  // Posts are sorted newest first, so the older post comes after this one.
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, previous: posts[index + 1], next: posts[index - 1] },
   }));
 }
 
-const { post } = Astro.props;
+const { post, previous, next } = Astro.props;
 const { title, description, pubDate, updatedDate, tags } = post.data;
 const { Content, headings } = await render(post);
 const minutes = readingTime(post.body);
@@ -88,6 +94,7 @@ const wasUpdated = updatedDate && updatedDate.valueOf() !== pubDate.valueOf();
     </div>
 
     <footer class="post-footer">
+      <PostNav previous={previous} next={next} />
       <BackLink href="/blog/">Back to all posts</BackLink>
     </footer>
   </article>
