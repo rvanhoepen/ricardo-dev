@@ -32,6 +32,12 @@ export default defineConfig({
   }),
   // No sessions, so no KV namespace to provision.
   session: false,
+  build: {
+    // Inline all CSS, so a page can render from its first response without
+    // waiting for a stylesheet. Most visits are a single page from a shared
+    // link, so that beats caching a few KB across pages.
+    inlineStylesheets: 'always',
+  },
   env: {
     schema: {
       // Public Turnstile site key, baked into the page at build time. The
