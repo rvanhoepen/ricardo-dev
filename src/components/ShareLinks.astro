@@ -1,0 +1,282 @@
+---
+/**
+ * Share buttons for a post. "Share" opens the browser's native share sheet
+ * where there is one, and otherwise a menu of share links. "Copy link" copies
+ * the post's URL. Both need JavaScript, so the section stays hidden until the
+ * script shows it.
+ */
+interface Props {
+  title: string;
+  /** The canonical URL to share. */
+  url: URL;
+}
+
+const { title, url } = Astro.props;
+
+const t = encodeURIComponent(title);
+const u = encodeURIComponent(url.href);
+
+/** Share links for browsers without a native share sheet. */
+const services = [
+  { name: 'Email', href: `mailto:?subject=${t}&body=${u}` },
+  { name: 'Bluesky', href: `https://bsky.app/intent/compose?text=${t}%20${u}` },
+  { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { name: 'X', href: `https://x.com/intent/post?text=${t}&url=${u}` },
+  { name: 'Hacker News', href: `https://news.ycombinator.com/submitlink?u=${u}&t=${t}` },
+];
+---
+
+<section class="share" aria-labelledby="share-heading" data-share hidden>
+  <h2 id="share-heading" class="share__heading">
+    Share this post
+  </h2>
+  <div class="share__buttons">
+    <button
+      type="button"
+      class="share__button"
+      popovertarget="share-menu"
+      data-share-button
+      data-title={title}
+      data-url={url.href}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"></path>
+      </svg>
+      Share
+    </button>
+    <button type="button" class="share__button" data-share-copy data-url={url.href}>
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path>
+        <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path>
+      </svg>
+      <span data-share-copy-label>Copy link</span>
+    </button>
+  </div>
+
+  <div id="share-menu" class="share-menu" popover data-share-menu>
+    <ul role="list" aria-label="Share on">
+      {services.map(({ name, href }) => (
+        <li>
+          {href.startsWith('mailto:') ? (
+            <a href={href}>{name}</a>
+          ) : (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {name}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <p class="visually-hidden" role="status" data-share-status></p>
+</section>
+
+<script>
+  const COPIED_FOR_MS = 2000;
+  /** Gap between the Share button and its menu, in pixels. */
+  const MENU_OFFSET = 6;
+
+  const section = document.querySelector<HTMLElement>('[data-share]');
+  const shareButton = document.querySelector<HTMLButtonElement>('[data-share-button]');
+  const menu = document.querySelector<HTMLElement>('[data-share-menu]');
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-share-copy]');
+  const copyLabel = document.querySelector<HTMLElement>('[data-share-copy-label]');
+  const status = document.querySelector<HTMLElement>('[data-share-status]');
+
+  const announce = (message: string) => {
+    if (status) status.textContent = message;
+  };
+
+  if (section && shareButton && menu && copyButton && copyLabel) {
+    section.hidden = false;
+
+    const data = { title: shareButton.dataset.title, url: shareButton.dataset.url };
+
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      // The native share sheet replaces the menu.
+      shareButton.removeAttribute('popovertarget');
+      shareButton.addEventListener('click', async () => {
+        try {
+          await navigator.share(data);
+        } catch {
+          // Closing the share sheet rejects too, and needs no message.
+        }
+      });
+    } else {
+      // Popovers sit in the top layer, so place the menu under its button by hand.
+      const place = () => {
+        const rect = shareButton.getBoundingClientRect();
+        const left = Math.min(rect.left, window.innerWidth - menu.offsetWidth - MENU_OFFSET);
+        menu.style.left = `${Math.max(MENU_OFFSET, left)}px`;
+        // Open upwards when there isn't room below.
+        const below = rect.bottom + MENU_OFFSET;
+        const fits = below + menu.offsetHeight <= window.innerHeight;
+        menu.style.top = `${fits ? below : rect.top - MENU_OFFSET - menu.offsetHeight}px`;
+      };
+
+      // Place the menu before it appears, so it never flashes in the corner.
+      // Its size isn't known yet, so `toggle` corrects the spot once it is.
+      menu.addEventListener('beforetoggle', (event) => {
+        if ((event as ToggleEvent).newState !== 'open') return;
+        const rect = shareButton.getBoundingClientRect();
+        menu.style.left = `${rect.left}px`;
+        menu.style.top = `${rect.bottom + MENU_OFFSET}px`;
+      });
+
+      menu.addEventListener('toggle', (event) => {
+        const open = (event as ToggleEvent).newState === 'open';
+        shareButton.setAttribute('aria-expanded', String(open));
+        if (open) {
+          place();
+          window.addEventListener('scroll', place, { passive: true });
+          window.addEventListener('resize', place);
+        } else {
+          window.removeEventListener('scroll', place);
+          window.removeEventListener('resize', place);
+        }
+      });
+
+      // Links open in a new tab, so close the menu behind them.
+      for (const link of menu.querySelectorAll('a')) {
+        link.addEventListener('click', () => menu.hidePopover());
+      }
+    }
+
+    let timer = 0;
+    copyButton.addEventListener('click', async () => {
+      const url = copyButton.dataset.url ?? location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyLabel.textContent = 'Copied';
+        copyButton.dataset.state = 'copied';
+        announce('Link copied to the clipboard');
+      } catch {
+        copyLabel.textContent = 'Couldn’t copy';
+        copyButton.dataset.state = 'error';
+        announce('Couldn’t copy the link. Copy it from the address bar instead.');
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyLabel.textContent = 'Copy link';
+        delete copyButton.dataset.state;
+        announce('');
+      }, COPIED_FOR_MS);
+    });
+  }
+</script>
+
+<style>
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-block-end: 1.5rem;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .share__heading {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .share__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .share__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      color 150ms,
+      border-color 150ms;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded='true'],
+    &[data-state='copied'] {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+
+  .share-menu {
+    position: fixed;
+    inset: auto;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.35rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
+
+    & ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & a {
+      display: block;
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.5rem;
+      color: inherit;
+      font-size: var(--step--1);
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--color-surface);
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .share__button {
+      transition: none;
+    }
+  }
+</style>

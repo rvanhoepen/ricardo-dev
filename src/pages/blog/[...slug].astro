@@ -4,6 +4,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import BackLink from '@/components/BackLink.astro';
 import CopyCode from '@/components/CopyCode.astro';
 import PostNav from '@/components/PostNav.astro';
+import ShareLinks from '@/components/ShareLinks.astro';
 import StructuredData from '@/components/StructuredData.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -39,13 +40,14 @@ const minutes = readingTime(post.body);
 const sections = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const showToc = sections.length >= TOC_MIN_SECTIONS;
 
+const url = new URL(Astro.url.pathname, Astro.site);
 const image = { src: `/og/blog/${post.id}.png`, alt: `${title}, a post by Ricardo van Hoepen` };
 const structuredData = [
   blogPosting(
     {
       title,
       description,
-      url: new URL(Astro.url.pathname, Astro.site),
+      url,
       image: new URL(image.src, Astro.site),
       datePublished: pubDate,
       dateModified: updatedDate,
@@ -94,6 +96,7 @@ const wasUpdated = updatedDate && updatedDate.valueOf() !== pubDate.valueOf();
     </div>
 
     <footer class="post-footer">
+      <ShareLinks title={title} url={url} />
       <PostNav previous={previous} next={next} />
       <BackLink href="/blog/">Back to all posts</BackLink>
     </footer>
